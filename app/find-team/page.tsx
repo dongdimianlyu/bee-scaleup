@@ -200,76 +200,6 @@ const FindTeamPage = () => {
           </div>
         </motion.section>
 
-        {/* What to Expect */}
-        <motion.section
-          className="mb-24"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-        >
-          <motion.h2 
-            className="text-4xl md:text-5xl font-bold text-center mb-16 text-gradient"
-            style={{ fontFamily: 'Exo 2, sans-serif' }}
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-          >
-            What to Expect
-          </motion.h2>
-
-          <motion.div 
-            className="grid md:grid-cols-3 gap-8"
-            variants={staggerContainer}
-            initial="initial"
-            whileInView="animate"
-            viewport={{ once: true }}
-          >
-            {[
-              {
-                title: "Matching",
-                description: "We will match you with a team based on your skills, interests, and goals",
-                icon: "🎯",
-                color: "from-blue-500/20 to-cyan-500/20"
-              },
-              {
-                title: "Profile Building", 
-                description: "Showcase your skills, interests, and goals to potential teammates",
-                icon: "👤",
-                color: "from-purple-500/20 to-pink-500/20"
-              },
-              {
-                title: "Easy Connect",
-                description: "Simple communication tools to form your perfect team",
-                icon: "💬",
-                color: "from-green-500/20 to-emerald-500/20"
-              }
-            ].map((feature, index) => (
-              <motion.div
-                key={index}
-                className="group text-center"
-                variants={fadeInUp}
-                whileHover={{ y: -10 }}
-                transition={{ duration: 0.3 }}
-              >
-                <div className="bg-white/80 backdrop-blur-xl rounded-2xl p-8 border border-slate-100 shadow-card hover:shadow-glow transition-all duration-500 h-full">
-                  <motion.div
-                    className={`w-16 h-16 bg-gradient-to-r ${feature.color} rounded-2xl flex items-center justify-center mb-6 mx-auto group-hover:scale-110 transition-transform duration-300`}
-                  >
-                    <span className="text-3xl">{feature.icon}</span>
-                  </motion.div>
-                  <h3 className="text-xl font-bold mb-4 text-slate-900" style={{ fontFamily: 'Exo 2, sans-serif' }}>
-                    {feature.title}
-                  </h3>
-                  <p className="text-slate-600 leading-relaxed" style={{ fontFamily: 'Exo 2, sans-serif' }}>
-                    {feature.description}
-                  </p>
-                </div>
-              </motion.div>
-            ))}
-          </motion.div>
-        </motion.section>
 
         {/* Call to Action */}
         <motion.section
@@ -321,7 +251,7 @@ const FindTeamPage = () => {
                 viewport={{ once: true }}
               >
                 <Link 
-                  href="https://docs.google.com/forms/d/e/1FAIpQLSc-rS-QJrmAuiAEQjhkV2pzBuV26mRMy2GPFjHR8jXq89Yf8Q/viewform?usp=header"
+                  href="https://substack.com/@nathanandzach?utm_campaign=profile&utm_medium=profile-page"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center bg-gradient-to-r from-blue-500 to-blue-600 text-white font-bold py-4 px-12 rounded-full hover:from-blue-600 hover:to-blue-700 transform hover:scale-105 hover:-translate-y-1 transition-all duration-300 shadow-lg hover:shadow-xl text-lg"

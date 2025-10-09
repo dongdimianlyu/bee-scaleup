@@ -29,7 +29,54 @@ const ParticipantDashboard = () => {
       const userData = userDoc.data();
       
       if (userData?.tasks) {
-        setTasks(userData.tasks);
+        // Helpers to normalize and deduplicate by id and title
+        const normalize = (s?: string) => (s ?? '').trim().toLowerCase();
+        const dedupeTasks = (list: Task[]): Task[] => {
+          const seenIds = new Set<string>();
+          const seenTitles = new Set<string>();
+          const result: Task[] = [];
+          for (const t of list) {
+            const idKey = t.id;
+            const titleKey = normalize(t.title);
+            if (seenIds.has(idKey) || seenTitles.has(titleKey)) continue;
+            seenIds.add(idKey);
+            seenTitles.add(titleKey);
+            result.push(t);
+          }
+          return result;
+        };
+
+        // Start with existing tasks, remove duplicates, and drop tasks we no longer use
+        const removedIds = new Set<string>(['review-guidelines', 'profile-setup']);
+        const existingTasks: Task[] = dedupeTasks(userData.tasks as Task[]).filter(t => !removedIds.has(t.id));
+
+        // Define required tasks (removed: profile-setup, review-guidelines)
+        const requiredTasks: Task[] = [
+          { id: 'register', title: 'Register for Competition', completed: false },
+          { id: 'join-team', title: 'Register for Team', completed: false },
+          { id: 'mentor-pairing', title: 'Mentor Pairing Form', completed: false },
+          // intentionally no 'review-guidelines'
+        ];
+
+        const existingIds = new Set(existingTasks.map(t => t.id));
+        const existingTitles = new Set(existingTasks.map(t => normalize(t.title)));
+
+        // Only add required tasks that don't exist by id or normalized title
+        const missingTasks = requiredTasks.filter(t => !existingIds.has(t.id) && !existingTitles.has(normalize(t.title)));
+
+        // Merge and dedupe again to be safe
+        const mergedTasks = dedupeTasks([...existingTasks, ...missingTasks]);
+
+        setTasks(mergedTasks);
+
+        // Persist if we added or removed duplicates
+        if (missingTasks.length > 0 || mergedTasks.length !== (userData.tasks as Task[]).length) {
+          try {
+            await updateDoc(doc(db, 'users', user.uid), { tasks: mergedTasks });
+          } catch (error) {
+            console.error('Error merging required tasks:', error);
+          }
+        }
       } else {
         // Initialize with default tasks if none exist
         const defaultTasks = [
@@ -39,18 +86,13 @@ const ParticipantDashboard = () => {
             completed: false
           },
           {
-            id: 'profile-setup',
-            title: 'Complete Profile Setup',
-            completed: false
-          },
-          {
             id: 'join-team',
             title: 'Register for Team',
             completed: false
           },
           {
-            id: 'review-guidelines',
-            title: 'Review Competition Guidelines',
+            id: 'mentor-pairing',
+            title: 'Mentor Pairing Form',
             completed: false
           }
         ];
@@ -344,6 +386,20 @@ const ParticipantDashboard = () => {
                             style={{ fontFamily: 'Space Grotesk, sans-serif' }}
                           >
                             Register for Team
+                            <svg className="ml-2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                            </svg>
+                          </motion.a>
+                        ) : task.id === 'mentor-pairing' ? (
+                          <motion.a
+                            href="https://forms.gle/fFfn54meQuCRDKkt7"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center px-4 py-2 bg-gradient-to-r from-cyan-500 to-blue-500 text-white font-medium rounded-lg hover:from-cyan-600 hover:to-blue-600 transition-all duration-300"
+                            whileHover={{ scale: 1.05, y: -1 }}
+                            style={{ fontFamily: 'Space Grotesk, sans-serif' }}
+                          >
+                            Mentor Pairing
                             <svg className="ml-2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                             </svg>
