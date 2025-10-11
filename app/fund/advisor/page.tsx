@@ -57,7 +57,7 @@ export default function AdvisorPage() {
                 <span className="px-3 py-1 bg-purple-500/20 text-purple-300 text-xs rounded-full">User Experience</span>
               </div>
               <p className="text-gray-400 text-xs">
-                <strong>Education:</strong> Master's in Marketing (Johns Hopkins), BA in Economics & Communication (University of Washington)
+                <strong>Education:</strong> Master&apos;s in Marketing (Johns Hopkins), BA in Economics & Communication (University of Washington)
               </p>
             </div>
           </motion.div>
@@ -91,7 +91,7 @@ export default function AdvisorPage() {
                 <span className="px-3 py-1 bg-green-500/20 text-green-300 text-xs rounded-full">Student Engagement</span>
               </div>
               <p className="text-gray-400 text-xs">
-                <strong>Role:</strong> Advisor in effective communication at BEE "SCALE-UP" Competition
+                <strong>Role:</strong> Advisor in effective communication at BEE &quot;SCALE-UP&quot; Competition
               </p>
             </div>
           </motion.div>
@@ -117,7 +117,7 @@ export default function AdvisorPage() {
             </div>
             <div className="space-y-3">
               <p className="text-gray-300 text-sm leading-relaxed">
-                PNB Global Scholar and Vice President of AMISO. Kennedy-Lugar Youth Exchange participant who served as Malaysia's youth ambassador to the United States, volunteering 200+ hours.
+                PNB Global Scholar and Vice President of AMISO. Kennedy-Lugar Youth Exchange participant who served as Malaysia&apos;s youth ambassador to the United States, volunteering 200+ hours.
               </p>
               <div className="flex flex-wrap gap-2">
                 <span className="px-3 py-1 bg-orange-500/20 text-orange-300 text-xs rounded-full">STEM Leadership</span>
@@ -151,7 +151,7 @@ export default function AdvisorPage() {
             </div>
             <div className="space-y-3">
               <p className="text-gray-300 text-sm leading-relaxed">
-                Achieved #6 globally in the International Economics Olympiad (IEO) and won numerous Economics Awards. Currently pursuing Bachelor's degree at University of Chicago.
+                Achieved #6 globally in the International Economics Olympiad (IEO) and won numerous Economics Awards. Currently pursuing Bachelor&apos;s degree at University of Chicago.
               </p>
               <div className="flex flex-wrap gap-2">
                 <span className="px-3 py-1 bg-violet-500/20 text-violet-300 text-xs rounded-full">Economics</span>
@@ -159,7 +159,7 @@ export default function AdvisorPage() {
                 <span className="px-3 py-1 bg-indigo-500/20 text-indigo-300 text-xs rounded-full">International Competition</span>
               </div>
               <p className="text-gray-400 text-xs">
-                <strong>Current:</strong> Bachelor's student at University of Chicago
+                <strong>Current:</strong> Bachelor&apos;s student at University of Chicago
               </p>
             </div>
           </motion.div>
@@ -183,7 +183,7 @@ export default function AdvisorPage() {
             className="text-gray-300 text-lg max-w-4xl mx-auto leading-relaxed"
             style={{ fontFamily: 'Space Grotesk, sans-serif' }}
           >
-            Our advisory board brings together industry veterans, academic leaders, and successful entrepreneurs from around the world. They provide strategic guidance, mentorship, and real-world insights to help participants excel in the BEE "SCALE-UP" Competition and beyond.
+            Our advisory board brings together industry veterans, academic leaders, and successful entrepreneurs from around the world. They provide strategic guidance, mentorship, and real-world insights to help participants excel in the BEE &quot;SCALE-UP&quot; Competition and beyond.
           </p>
         </motion.div>
       </div>

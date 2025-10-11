@@ -60,7 +60,7 @@ export default function GuestSpeakerPage() {
                 <strong>Current:</strong> Student at University College London
               </p>
               <p className="text-gray-400 text-xs italic">
-                "To grow, look ahead; to truly succeed, look back and give back."
+                &quot;To grow, look ahead; to truly succeed, look back and give back.&quot;
               </p>
             </div>
           </motion.div>
